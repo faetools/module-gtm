@@ -1,0 +1,6 @@
+title: Example Google Tag Manager Site
+module:
+  imports:
+    - path: github.com/faetools/module-gtm
+params:
+  gtm: GTM-MYID
