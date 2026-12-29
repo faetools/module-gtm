@@ -1,7 +1,7 @@
 {
 	"description": "Hugo module with the partials that put Google Tag Manager on a site.",
 	"coverage": 100,
-	"devtoolVersion": "v0.0.0-20261228214205-57d0977d05cf",
+	"devtoolVersion": "v0.0.0-20261229175636-f76dfc8bb70b",
 	"kind": "hugo",
 	"reviewed": "2026-12-29T17:46:52Z",
 	"private": true,
