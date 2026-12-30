@@ -3,6 +3,38 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">Google Tag Manager for a Hugo site</h3>
+
+A Hugo module with the two pieces of [Google Tag Manager](https://support.google.com/tagmanager/answer/6103696) as partials: the script for the head of a page, and the iframe for browsers without JavaScript.
+
+## Usage
+
+Import the module in the site's configuration, and name the container:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-gtm
+params:
+  gtm: GTM-XXXXXXX
+```
+
+Then render both partials in the site's base layout, one as early in the head as possible, the other right after the opening body tag:
+
+```go-html-template
+<head>
+	{{ partialCached "gtm/head" . }}
+</head>
+<body>
+	{{ partialCached "gtm/body" . }}
+</body>
+```
+
+A site that uses [module-base](https://github.com/faetools/module-base) has them in its layout already, and only needs the parameter. Without it, neither renders anything.
+
+- To leave out `hugo server`, put the parameter into `config/production/params.yaml`, as `gtm: GTM-XXXXXXX`.
+- The module does not ask visitors for their consent. Where that is needed, the site has to do so.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
